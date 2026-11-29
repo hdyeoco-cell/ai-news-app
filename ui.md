@@ -123,6 +123,7 @@ AI 뉴스 수집기의 화면 구성과 Tailwind CSS 스타일 규칙이다. 새
 - 원문 링크: `text-sm font-medium text-blue-600 hover:underline`, `target="_blank" rel="noopener noreferrer"` 필수.
 - 저장 상태: 저장 전엔 `SaveButton`, 저장 후엔 보라색 "Obsidian 저장됨" 뱃지(`title`에 볼트 상대 경로).
 - 카드 높이가 달라도 액션 행이 맞도록 `mt-auto`를 쓴다.
+- 삭제 버튼: `DeleteButton`(✕)을 카드(`relative`) 오른쪽 상단 `absolute right-3 top-3`에 둔다. 회색 `text-zinc-400`, 호버 시 `text-red-600`. 메타 행은 겹치지 않게 `pr-7`. 클릭 시 `DELETE /api/articles/[id]`로 DB에서 지우고 `router.refresh()`. Obsidian에 저장된 노트는 지우지 않는다.
 
 ### 카드 그리드
 `grid gap-4 sm:grid-cols-2 lg:grid-cols-3` — 모바일 1열, `sm` 2열, `lg` 3열.

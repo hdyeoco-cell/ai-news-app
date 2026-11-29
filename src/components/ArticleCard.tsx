@@ -1,10 +1,12 @@
+import { DeleteButton } from "@/components/DeleteButton";
 import { SaveButton } from "@/components/SaveButton";
 import type { Article } from "@/db/schema";
 
 export function ArticleCard({ article: a }: { article: Article }) {
   return (
-    <article className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-      <div className="flex items-center justify-between text-xs text-zinc-500">
+    <article className="relative flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+      <DeleteButton id={a.id} />
+      <div className="flex items-center justify-between pr-7 text-xs text-zinc-500">
         <span className="rounded-full bg-blue-100 px-2.5 py-0.5 font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300">
           {a.category}
         </span>
