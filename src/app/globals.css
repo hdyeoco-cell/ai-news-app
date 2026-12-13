@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* 테마는 OS 설정 대신 <html>의 클래스(.dark / .light)로 정한다.
+   ThemeToggle이 클래스를 바꾸고 localStorage("theme")에 저장한다. */
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant light (&:where(.light, .light *));
+
 :root {
   --background: #f3f8ff;
   --foreground: #171717;
@@ -12,18 +17,6 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-
-  body {
-    background-image:
-      radial-gradient(52rem 26rem at 15% -8rem, rgb(37 99 235 / 0.18), transparent 70%),
-      radial-gradient(46rem 24rem at 90% -6rem, rgb(124 58 237 / 0.14), transparent 70%);
-  }
-}
 
 body {
   background-color: var(--background);
@@ -35,4 +28,20 @@ body {
   background-repeat: no-repeat;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+:root.light {
+  color-scheme: light;
+}
+
+:root.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  color-scheme: dark;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(52rem 26rem at 15% -8rem, rgb(37 99 235 / 0.18), transparent 70%),
+    radial-gradient(46rem 24rem at 90% -6rem, rgb(124 58 237 / 0.14), transparent 70%);
 }
