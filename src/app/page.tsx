@@ -7,6 +7,7 @@ import { CardSkeleton } from "@/components/CardSkeleton";
 import { CollectButton } from "@/components/CollectButton";
 import { SearchForm } from "@/components/SearchForm";
 import { SignInGate } from "@/components/SignInGate";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { db } from "@/db";
 import { articles } from "@/db/schema";
 import { CATEGORIES } from "@/lib/categories";
@@ -72,7 +73,7 @@ async function Feed({ searchParams }: { searchParams: SearchParams }) {
         <SearchForm q={q} category={category} />
       </div>
       {rows.length === 0 ? (
-        <p className="py-20 text-center text-zinc-500">
+        <p className="py-20 text-center text-zinc-500 dark:text-zinc-400">
           {q
             ? `'${q}'에 대한 검색 결과가 없습니다.`
             : "기사가 없습니다. '새 기사 수집' 버튼을 눌러보세요."}
@@ -104,6 +105,7 @@ export default function Home({ searchParams }: { searchParams: SearchParams }) {
               <SignUpButton mode="modal" />
             </Show>
           </Suspense>
+          <ThemeToggle />
         </div>
       </header>
       <Suspense fallback={<CardSkeleton />}>

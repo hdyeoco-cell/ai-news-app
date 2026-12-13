@@ -21,7 +21,7 @@ export function SearchForm({ q, category }: { q?: string; category?: string }) {
         검색
       </button>
       {q && (
-        <Link href={clearHref} className="text-sm text-zinc-500 hover:text-blue-600">
+        <Link href={clearHref} className="text-sm text-zinc-500 hover:text-blue-600 dark:text-zinc-400 dark:hover:text-blue-400">
           초기화
         </Link>
       )}

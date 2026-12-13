@@ -8,7 +8,10 @@ AI 뉴스 수집기의 화면 구성과 Tailwind CSS 스타일 규칙이다. 새
 - **읽기 편함**: 본문은 `leading-relaxed`, 제목은 `leading-snug`. 본문 글자색은 순검정 대신 `zinc-600`/`zinc-400`.
 - **밝고 산뜻하게**: 라이트 모드 배경은 연한 하늘색(`#f3f8ff`)에 위쪽에서 번지는 하늘색·연보라 빛(`globals.css`의 `radial-gradient`)을 깐다. 테두리·구분선은 회색 대신 연한 파랑(`blue-100`/`blue-50`)이다.
 - **주 강조색은 하나**: 파란색(`blue-600`)만 버튼·활성 탭·링크의 강조색이다. 카테고리 구분용 밝은 색은 `lib/categoryColors.ts`에서만 쓰고, 보라색(`violet`)은 "Obsidian 저장됨" 상태 전용이다.
-- **다크 모드**: 모든 색 클래스에 `dark:` 짝을 둔다. 배경/글자색은 `globals.css`의 CSS 변수(`--background`, `--foreground`)가 `prefers-color-scheme`으로 전환한다.
+- **라이트/다크 모드**: 모든 색 클래스에 `dark:` 짝을 둔다. 테마는 OS 설정이 아니라 `<html>`의 클래스(`.light` / `.dark`)로 정한다(`globals.css`의 `@custom-variant dark`·`light`). 배경/글자색 CSS 변수(`--background`, `--foreground`)도 `:root.dark`에서 바뀐다.
+  - 전환: 헤더 오른쪽 끝(모든 버튼 뒤)의 `ThemeToggle`(`src/components/ThemeToggle.tsx`). 클릭할 때마다 클래스를 바꾸고 `localStorage("theme")`에 저장한다. 로그인/가입 페이지에서는 화면 오른쪽 위 `absolute right-4 top-4`.
+  - 첫 방문(저장값 없음)은 OS 설정을 따른다. `layout.tsx`의 `<head>` 인라인 스크립트가 첫 페인트 전에 클래스를 붙여 깜빡임을 막는다(`<html suppressHydrationWarning>`).
+  - 토글 아이콘은 CSS(`dark:hidden` / `hidden dark:block`)로 바꾼다. 라이트에선 달, 다크에선 해. 스타일은 비활성 탭과 같은 흰 원형 버튼(`h-9 w-9 rounded-full ring-1 ring-blue-100`).
 - **한국어 우선**: 모든 UI 문구는 한국어.
 
 ## 2. 색상 토큰
@@ -66,6 +69,8 @@ AI 뉴스 수집기의 화면 구성과 Tailwind CSS 스타일 규칙이다. 새
 - 로그인 상태에 따라 헤더 우측이 바뀐다. 로그인: `CollectButton` + `UserButton`, 비로그인: 로그인/가입 버튼.
 - 대시보드(`/dashboard`) 헤더에는 `← 전체 목록` 옆에 `FetchNewsButton`("뉴스 가져오기")이 `UserButton` 앞에 놓인다. 스타일은 7절 주 버튼과 같다.
 - 비로그인이면 카테고리 바와 카드 목록 대신 `SignInGate`가 렌더된다.
+- 헤더 우측 맨 끝에는 항상 `ThemeToggle`이 있다(1절 라이트/다크 모드).
+- 푸터: `layout.tsx`에 공통으로 둔다. `mt-auto border-t border-blue-100 py-6 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400`.
 
 ## 5. 카테고리 바 (뉴스 카드 목록 바로 위)
 

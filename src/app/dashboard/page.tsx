@@ -7,6 +7,7 @@ import { CardSkeleton } from "@/components/CardSkeleton";
 import { FetchNewsButton } from "@/components/FetchNewsButton";
 import { Pagination } from "@/components/Pagination";
 import { SignInGate } from "@/components/SignInGate";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { db } from "@/db";
 import { articles } from "@/db/schema";
 
@@ -54,10 +55,10 @@ export default function DashboardPage({ searchParams }: { searchParams: SearchPa
       <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-blue-950 dark:text-white">대시보드</h1>
-          <p className="mt-1 text-sm text-zinc-500">{DASHBOARD_CATEGORIES.join(" · ")} 최신 기사</p>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{DASHBOARD_CATEGORIES.join(" · ")} 최신 기사</p>
         </div>
         <div className="flex items-center gap-3">
-          <Link href="/" className="text-sm font-medium text-blue-600 hover:underline">
+          <Link href="/" className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400">
             ← 전체 목록
           </Link>
           <Suspense>
@@ -66,6 +67,7 @@ export default function DashboardPage({ searchParams }: { searchParams: SearchPa
               <UserButton />
             </Show>
           </Suspense>
+          <ThemeToggle />
         </div>
       </header>
       <Suspense fallback={<CardSkeleton />}>
