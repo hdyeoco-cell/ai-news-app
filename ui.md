@@ -4,9 +4,10 @@ AI 뉴스 수집기의 화면 구성과 Tailwind CSS 스타일 규칙이다. 새
 현재 코드(`src/app/page.tsx`, `src/components/*`)에서 쓰는 클래스를 기준으로 정리했고, "추가 버튼"처럼 아직 구현되지 않은 부분은 **(신규)** 로 표시한다.
 
 ## 1. 디자인 원칙
-- **깔끔함**: 장식을 줄이고 여백과 얇은 테두리로 영역을 나눈다. 그림자는 `shadow-sm` 이상 쓰지 않는다.
+- **깔끔함**: 장식을 줄이고 여백과 얇은 테두리로 영역을 나눈다. 그림자는 `shadow-sm`까지만 쓴다(카드 호버 시에만 `shadow-md` 허용).
 - **읽기 편함**: 본문은 `leading-relaxed`, 제목은 `leading-snug`. 본문 글자색은 순검정 대신 `zinc-600`/`zinc-400`.
-- **강조색은 하나**: 파란색(`blue-600`)만 주 강조색이다. 보라색(`violet`)은 "Obsidian 저장됨" 상태 전용.
+- **밝고 산뜻하게**: 라이트 모드 배경은 연한 하늘색(`#f3f8ff`)에 위쪽에서 번지는 하늘색·연보라 빛(`globals.css`의 `radial-gradient`)을 깐다. 테두리·구분선은 회색 대신 연한 파랑(`blue-100`/`blue-50`)이다.
+- **주 강조색은 하나**: 파란색(`blue-600`)만 버튼·활성 탭·링크의 강조색이다. 카테고리 구분용 밝은 색은 `lib/categoryColors.ts`에서만 쓰고, 보라색(`violet`)은 "Obsidian 저장됨" 상태 전용이다.
 - **다크 모드**: 모든 색 클래스에 `dark:` 짝을 둔다. 배경/글자색은 `globals.css`의 CSS 변수(`--background`, `--foreground`)가 `prefers-color-scheme`으로 전환한다.
 - **한국어 우선**: 모든 UI 문구는 한국어.
 
@@ -14,23 +15,35 @@ AI 뉴스 수집기의 화면 구성과 Tailwind CSS 스타일 규칙이다. 새
 
 | 용도 | 라이트 | 다크 |
 |---|---|---|
-| 페이지 배경 | `--background` (#fff) | `--background` (#0a0a0a) |
+| 페이지 배경 | `--background` (#f3f8ff) + 상단 하늘색·연보라 빛 | `--background` (#0a0a0a) + 상단 파랑·보라 빛(낮은 불투명도) |
 | 카드 배경 | `bg-white` | `dark:bg-zinc-900` |
-| 카드 테두리 | `border-zinc-200` | `dark:border-zinc-800` |
+| 카드 테두리 | `border-blue-100` (호버 `blue-300`) | `dark:border-zinc-800` |
 | 본문 글자 | `text-zinc-600` | `dark:text-zinc-400` |
-| 보조 글자(메타) | `text-zinc-500` | 동일 |
+| 보조 글자(메타) | `text-zinc-500` | `dark:text-zinc-400` |
 | 주 강조(버튼, 활성 탭, 링크) | `bg-blue-600` / `text-blue-600` | 동일 |
-| 카테고리 뱃지 | `bg-blue-100 text-blue-700` | `dark:bg-blue-950 dark:text-blue-300` |
+| 카드 카테고리 칩 | 카테고리별 `bg-{색}-100 text-{색}-800` + 점 `bg-{색}-500` | `dark:bg-{색}-950 dark:text-{색}-300` |
 | 저장됨 뱃지 | `bg-violet-100 text-violet-700` | `dark:bg-violet-950 dark:text-violet-300` |
 | 오류 메시지 | `text-red-600` | 동일 |
+
+카테고리 색 (`lib/categoryColors.ts`가 단일 출처. 새 카테고리를 추가하면 여기에도 색을 넣는다):
+
+| 카테고리 | 색 |
+|---|---|
+| LLM/생성AI | blue |
+| 로보틱스 | orange |
+| 이미지/영상AI | pink |
+| AI 칩/인프라 | emerald |
+| 정책/규제 | amber |
+| 비즈니스/투자 | cyan |
+| 기타(및 미등록) | zinc |
 
 ## 3. 타이포그래피
 
 | 요소 | 클래스 |
 |---|---|
 | 페이지 제목 | `text-2xl font-bold` |
-| 카드 제목 | `text-lg font-semibold leading-snug` |
-| 카드 요약 | `text-sm leading-relaxed` |
+| 카드 제목 | `text-lg font-semibold leading-snug tracking-tight break-keep` |
+| 카드 요약 | `text-sm leading-relaxed line-clamp-5 break-keep` |
 | 메타(출처·날짜) | `text-xs text-zinc-500` |
 | 버튼/탭 글자 | `text-sm font-medium` |
 
@@ -74,8 +87,8 @@ AI 뉴스 수집기의 화면 구성과 Tailwind CSS 스타일 규칙이다. 새
 
 | 상태 | 클래스 |
 |---|---|
-| 활성 | `rounded-full px-3 py-1 text-sm bg-blue-600 text-white` |
-| 비활성 | `rounded-full px-3 py-1 text-sm bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300` |
+| 활성 | `rounded-full px-3 py-1 text-sm bg-blue-600 text-white shadow-sm shadow-blue-300/60` + 흰 점 |
+| 비활성 | `rounded-full px-3 py-1 text-sm bg-white text-zinc-700 ring-1 ring-blue-100 hover:bg-blue-50 dark:bg-zinc-800 dark:text-zinc-300` + 카테고리 색 점 |
 
 규칙:
 - 탭은 항상 알약(`rounded-full`) 모양, 같은 높이. 활성 탭은 파란 채움 하나뿐이다.
@@ -107,23 +120,29 @@ AI 뉴스 수집기의 화면 구성과 Tailwind CSS 스타일 규칙이다. 새
 
 ## 6. 뉴스 카드
 
-`src/components/ArticleCard.tsx` 기준.
+`src/components/ArticleCard.tsx` 기준. 위에서 아래로 **카테고리 → 제목 → 요약 → 구분선 → 출처·날짜 / 액션** 순으로 시선이 흐른다.
 
 ```
 ┌──────────────────────────────────┐
-│ [카테고리]        출처 · 날짜    │  ← 메타 행
-│ 한국어 제목 (text-lg, semibold)  │
+│ ● 카테고리                    ✕  │  ← 카테고리(점+글자), ✕는 호버 시에만 표시
+│ 한국어 제목 (text-lg, semibold)  │  ← 제목 자체가 원문 링크
 │ 3~4문장 요약 (text-sm, relaxed)  │
-│ 원문 보기 →        [Obsidian 저장]│  ← 액션 행 (mt-auto로 하단 고정)
+│ ──────────────────────────────── │
+│ 출처               원문 보기 →   │  ← 메타(출처·날짜) + 액션, mt-auto로 하단 고정
+│ 2026. 12. 13.     [Obsidian 저장]│
 └──────────────────────────────────┘
 ```
 
-- 컨테이너: `flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900`
-- 카테고리 뱃지: `rounded-full bg-blue-100 px-2.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300`
-- 원문 링크: `text-sm font-medium text-blue-600 hover:underline`, `target="_blank" rel="noopener noreferrer"` 필수.
+- 컨테이너: `group relative flex flex-col gap-3 rounded-xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900`
+- 카테고리: 카테고리별 밝은 색 칩 `rounded-full px-2.5 py-0.5 text-xs font-medium` + 같은 색 점(`h-1.5 w-1.5`). 색은 `categoryColor()`에서 가져온다(2절 표).
+- 제목: `break-keep text-lg font-semibold leading-snug tracking-tight text-zinc-900 dark:text-zinc-50`. 안쪽 `<a>`가 원문으로 연결되며(`target="_blank" rel="noopener noreferrer"`), 카드 호버 시 `group-hover:text-blue-700`로 바뀐다.
+- 요약: `line-clamp-5 break-keep text-sm leading-relaxed text-zinc-600 dark:text-zinc-400`. 한국어 어절이 중간에 끊기지 않도록 `break-keep`을 쓴다.
+- 메타 행(카드 하단, `border-t border-zinc-100 pt-3 dark:border-zinc-800`): 출처는 `text-xs font-medium text-zinc-700 dark:text-zinc-300`, 날짜는 `<time>` + `text-zinc-500 dark:text-zinc-400 tabular-nums`. 다크 모드 메타는 `zinc-500`이 대비가 낮아 `zinc-400`을 쓴다.
+- 원문 링크: `text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline`. 화살표(→)는 카드 호버 시 `group-hover:translate-x-0.5`로 살짝 움직인다.
 - 저장 상태: 저장 전엔 `SaveButton`, 저장 후엔 보라색 "Obsidian 저장됨" 뱃지(`title`에 볼트 상대 경로).
-- 카드 높이가 달라도 액션 행이 맞도록 `mt-auto`를 쓴다.
-- 삭제 버튼: `DeleteButton`(✕)을 카드(`relative`) 오른쪽 상단 `absolute right-3 top-3`에 둔다. 회색 `text-zinc-400`, 호버 시 `text-red-600`. 메타 행은 겹치지 않게 `pr-7`. 클릭 시 `DELETE /api/articles/[id]`로 DB에서 지우고 `router.refresh()`. Obsidian에 저장된 노트는 지우지 않는다.
+- 카드 높이가 달라도 하단 행이 맞도록 `mt-auto`를 쓴다.
+- 삭제 버튼: `DeleteButton`(✕)을 카드(`relative`) 오른쪽 상단 `absolute right-3 top-3`에 둔다. 회색 `text-zinc-400`, 호버 시 `text-red-600`. 카테고리 행은 겹치지 않게 `pr-8`. 마우스 환경(`@media(hover:hover)`)에서는 평소 숨겨 두고 카드 호버/포커스 시 나타난다(`group-hover`, `group-focus-within`). 터치 기기에서는 항상 보인다. 클릭 시 `DELETE /api/articles/[id]`로 DB에서 지우고 `router.refresh()`. Obsidian에 저장된 노트는 지우지 않는다.
+- **카드 호버**: 테두리가 `border-blue-300`(다크 `blue-800`)로, 그림자가 `shadow-md`로 바뀌고 `-translate-y-0.5` 만큼 떠오른다(`transition 200ms`, 움직임은 `motion-safe:`일 때만). 키보드 포커스(`focus-within`)에도 같은 테두리 변화가 적용된다. 카드 그림자는 호버 때만 `shadow-md`까지 허용한다.
 
 ### 카드 그리드
 `grid gap-4 sm:grid-cols-2 lg:grid-cols-3` — 모바일 1열, `sm` 2열, `lg` 3열.
@@ -147,7 +166,7 @@ AI 뉴스 수집기의 화면 구성과 Tailwind CSS 스타일 규칙이다. 새
 - 결과 메시지는 버튼 왼쪽에 `text-sm`으로 표시, 실패는 `text-red-600`, 성공은 `text-zinc-500`.
 
 ## 8. 상태 화면
-- 로딩: `py-20 text-center text-zinc-500` — "불러오는 중..." (`<Suspense fallback>`)
+- 로딩: `CardSkeleton`(`src/components/CardSkeleton.tsx`) — 카드 6개 모양의 회색 블록(`bg-zinc-200 dark:bg-zinc-800`)을 카드 그리드와 같은 레이아웃에 `animate-pulse`로 표시. `<Suspense fallback>`에 사용하며 `role="status"`·`aria-busy`를 둔다.
 - 빈 목록: 같은 스타일로 "기사가 없습니다. '새 기사 수집' 버튼을 눌러보세요."
 - 비로그인: `SignInGate` (로그인 모달 자동 표시)
 

@@ -3,6 +3,7 @@ import { count, desc, inArray } from "drizzle-orm";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArticleCard } from "@/components/ArticleCard";
+import { CardSkeleton } from "@/components/CardSkeleton";
 import { FetchNewsButton } from "@/components/FetchNewsButton";
 import { Pagination } from "@/components/Pagination";
 import { SignInGate } from "@/components/SignInGate";
@@ -52,7 +53,7 @@ export default function DashboardPage({ searchParams }: { searchParams: SearchPa
     <main className="mx-auto max-w-6xl px-4 py-8">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">대시보드</h1>
+          <h1 className="text-2xl font-bold text-blue-950 dark:text-white">대시보드</h1>
           <p className="mt-1 text-sm text-zinc-500">{DASHBOARD_CATEGORIES.join(" · ")} 최신 기사</p>
         </div>
         <div className="flex items-center gap-3">
@@ -67,7 +68,7 @@ export default function DashboardPage({ searchParams }: { searchParams: SearchPa
           </Suspense>
         </div>
       </header>
-      <Suspense fallback={<p className="py-20 text-center text-zinc-500">불러오는 중...</p>}>
+      <Suspense fallback={<CardSkeleton />}>
         <Show when="signed-in">
           <DashboardFeed searchParams={searchParams} />
         </Show>

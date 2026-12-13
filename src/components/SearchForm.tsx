@@ -12,7 +12,7 @@ export function SearchForm({ q, category }: { q?: string; category?: string }) {
         defaultValue={q ?? ""}
         placeholder="키워드로 뉴스 검색 (제목·요약)"
         aria-label="키워드 검색"
-        className="w-56 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-700 placeholder:text-zinc-400 focus:border-blue-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+        className="w-56 rounded-lg border border-blue-100 bg-white px-3 py-2 text-sm text-zinc-700 placeholder:text-zinc-400 focus:border-blue-500 focus:outline-none dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
       />
       <button
         type="submit"

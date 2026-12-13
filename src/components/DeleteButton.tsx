@@ -29,7 +29,7 @@ export function DeleteButton({ id }: { id: number }) {
       disabled={loading || refreshing}
       aria-label="뉴스 삭제"
       title="삭제"
-      className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full text-sm leading-none text-zinc-400 hover:bg-zinc-100 hover:text-red-600 disabled:opacity-50 dark:hover:bg-zinc-800"
+      className="absolute right-3 top-3 flex h-6 w-6 items-center justify-center rounded-full text-sm leading-none text-zinc-400 transition-opacity hover:bg-zinc-100 hover:text-red-600 focus-visible:opacity-100 disabled:opacity-50 group-focus-within:opacity-100 group-hover:opacity-100 dark:hover:bg-zinc-800 [@media(hover:hover)]:opacity-0"
     >
       {loading || refreshing ? "…" : "✕"}
     </button>

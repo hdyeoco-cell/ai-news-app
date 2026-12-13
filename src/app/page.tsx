@@ -3,12 +3,14 @@ import { and, desc, eq, ilike, or } from "drizzle-orm";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ArticleCard } from "@/components/ArticleCard";
+import { CardSkeleton } from "@/components/CardSkeleton";
 import { CollectButton } from "@/components/CollectButton";
 import { SearchForm } from "@/components/SearchForm";
 import { SignInGate } from "@/components/SignInGate";
 import { db } from "@/db";
 import { articles } from "@/db/schema";
 import { CATEGORIES } from "@/lib/categories";
+import { categoryColor } from "@/lib/categoryColors";
 
 type SearchParams = Promise<{ category?: string; q?: string }>;
 
@@ -16,7 +18,7 @@ type SearchParams = Promise<{ category?: string; q?: string }>;
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, "\\$&");
 
 const tab = (active: boolean) =>
-  `rounded-full px-3 py-1 text-sm ${active ? "bg-blue-600 text-white" : "bg-zinc-100 text-zinc-700 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"}`;
+  `inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm transition-colors ${active ? "bg-blue-600 text-white shadow-sm shadow-blue-300/60" : "bg-white text-zinc-700 ring-1 ring-blue-100 hover:bg-blue-50 hover:ring-blue-200 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700 dark:hover:bg-zinc-700"}`;
 
 async function Feed({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
@@ -59,6 +61,10 @@ async function Feed({ searchParams }: { searchParams: SearchParams }) {
           </Link>
           {CATEGORIES.map((c) => (
             <Link key={c} href={tabHref(c)} className={tab(category === c)}>
+              <span
+                aria-hidden
+                className={`h-1.5 w-1.5 rounded-full ${category === c ? "bg-white" : categoryColor(c).dot}`}
+              />
               {c}
             </Link>
           ))}
@@ -86,7 +92,7 @@ export default function Home({ searchParams }: { searchParams: SearchParams }) {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-2xl font-bold">AI 뉴스 수집기</h1>
+        <h1 className="text-2xl font-bold text-blue-950 dark:text-white">AI 뉴스 수집기</h1>
         <div className="flex items-center gap-3">
           <Suspense>
             <Show when="signed-in">
@@ -100,11 +106,7 @@ export default function Home({ searchParams }: { searchParams: SearchParams }) {
           </Suspense>
         </div>
       </header>
-      <Suspense
-        fallback={
-          <p className="py-20 text-center text-zinc-500">불러오는 중...</p>
-        }
-      >
+      <Suspense fallback={<CardSkeleton />}>
         <Show when="signed-in">
           <Feed searchParams={searchParams} />
         </Show>
