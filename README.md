@@ -79,3 +79,7 @@ src/
 - Obsidian 저장은 볼트 폴더에 `fs`로 직접 쓰므로 **로컬 실행 전용**입니다. Vercel 같은 서버리스에서는 동작하지 않습니다(배포 시 Obsidian Local REST API 방식을 재검토).
 - 저장 폴더 기본 설정은 테스트용입니다. 운영 시 `OBSIDIAN_NEWS_FOLDER`만 바꾸면 됩니다.
 - 이후 단계: Cron 자동 수집(Vercel 배포 시).
+
+## 사용한 플러그인
+- Frontend Design: UI 디자인 품질 향상
+- commit-commands: 깃 워크플로 자동화
